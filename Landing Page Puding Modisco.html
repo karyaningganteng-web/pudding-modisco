@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puding Modisco — Klasik Bernutrisi, Ringan untuk Semua Kalangan</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & PALET WARNA (CLASSIC SEMI-MODERN)
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F2ECE1;
+      --bg-card: #FFFFFF;
+      --text-primary: #1E1C1A;
+      --text-secondary: #5C554E;
+      --accent-primary: #8C5A3C;
+      --accent-hover: #70462D;
+      --accent-soft: #EFE4D8;
+      --border-color: #E2D9CE;
+      --shadow-sm: 0 4px 12px rgba(30, 28, 26, 0.05);
+      --shadow-md: 0 12px 28px rgba(30, 28, 26, 0.08);
+      --badge-bg: #2B3A34;
+      --badge-text: #FAF8F5;
+      --success-bg: #E6F2EC;
+      --success-text: #1E563A;
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #141312;
+      --bg-secondary: #1E1C1A;
+      --bg-card: #24211E;
+      --text-primary: #F4EFEA;
+      --text-secondary: #B3AAA0;
+      --accent-primary: #C88D67;
+      --accent-hover: #DFA57F;
+      --accent-soft: #332A23;
+      --border-color: #36312C;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
+      --badge-bg: #3D5249;
+      --badge-text: #F4EFEA;
+      --success-bg: #1B3829;
+      --success-text: #9CE0BC;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGASI RESPONSIF
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-primary);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-name span {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 0.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & COUNTDOWN TIMER
+       ========================================================================== */
+    .hero-section {
+      padding: 4rem 0 4.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* Kotak Hitung Mundur */
+    .countdown-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      max-width: 460px;
+    }
+
+    .countdown-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-primary);
+      display: inline-block;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .time-unit {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.4rem;
+      text-align: center;
+    }
+
+    .time-number {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .time-text {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* Kotak Placeholder Visual Produk */
+    .product-placeholder-frame {
+      background-color: var(--bg-secondary);
+      border: 1.5px dashed var(--accent-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+
+    .placeholder-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .placeholder-art {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--accent-soft), var(--bg-card));
+      border: 2px solid var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .placeholder-caption-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .placeholder-caption-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 280px;
+    }
+
+    /* ==========================================================================
+       5. SECTION UMUM & 3 KEUNGGULAN
+       ========================================================================== */
+    .section-block {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .feature-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+    }
+
+    .feature-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. SECTION HARGA / PAKET
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .package-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .package-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .package-price {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .package-price span {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .package-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .package-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .check-mark {
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .btn-block {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       7. SECTION TESTIMONI (DENGAN LABEL CONTOH TEGAS)
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .example-disclaimer-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+    }
+
+    .author-avatar-placeholder {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent-primary);
+    }
+
+    .author-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .author-meta span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 0.85rem;
+      max-width: 340px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a, .footer-links li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. MODAL PEMESANAN INTERAKTIF
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 19, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-secondary);
+      padding: 0.25rem 0.5rem;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .qty-display {
+      min-width: 48px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .order-summary-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 1.25rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-price-value {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .simulation-feedback {
+      display: none;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .simulation-feedback.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE MEDIA QUERIES (HP & TABLET)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .features-grid,
+      .pricing-grid,
+      .testimonials-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-section {
+        padding: 2.75rem 0 3.25rem;
+      }
+
+      .product-placeholder-frame {
+        min-height: 290px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER & NAVIGASI ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-logo" aria-label="Beranda Puding Modisco">
+        <span class="brand-monogram">M</span>
+        <span class="brand-name">Puding <span>Modisco</span></span>
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Navigasi Utama">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#paket">Pilihan Paket</a>
+        <a href="#testimoni">Ulasan Contoh</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah Mode Tampilan">
+          <span id="themeIcon">◑</span>
+          <span id="themeText">Mode Gelap</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Formulasi Klasik • Gaya Hidup Masa Kini</span>
+          <h1 class="hero-title">Lembutnya <em>Puding Modisco</em>, Ringan di Setiap Suapan.</h1>
+          <p class="hero-subtitle">
+            Mengadaptasi konsep nutrisi klasik Modisco ke dalam sajian penutup modern yang ringan (light). Dirancang untuk generasi muda yang dinamis sekaligus ramah dinikmati anak-anak hingga lansia.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn-primary" onclick="openOrderModal('Paket Personal')">
+              Pesan Sekarang
+            </button>
+            <a href="#keunggulan" class="btn-secondary">Pelajari Tekstur &amp; Nutrisi</a>
+          </div>
+
+          <!-- Fitur Hitung Mundur Real-Time -->
+          <div class="countdown-box" aria-label="Hitung Mundur Penawaran Paket Perkenalan">
+            <div class="countdown-label">
+              <span class="pulse-dot"></span>
+              <span>Batas Waktu Penawaran Paket Perkenalan</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="time-unit">
+                <span class="time-number" id="cd-days">00</span>
+                <span class="time-text">Hari</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-number" id="cd-hours">00</span>
+                <span class="time-text">Jam</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-number" id="cd-minutes">00</span>
+                <span class="time-text">Menit</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-number" id="cd-seconds">00</span>
+                <span class="time-text">Detik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotak Placeholder Visual Produk (Tanpa Gambar Eksternal) -->
+        <div>
+          <div class="product-placeholder-frame" role="img" aria-label="Kotak Placeholder Visual Puding Modisco">
+            <span class="placeholder-badge">Placeholder Visual Produk</span>
+            <div class="placeholder-art">
+              <svg width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-primary);">
+                <path d="M16 44H48L44 24C43.5 21 41 19 38 19H26C23 19 20.5 21 20 24L16 44Z" />
+                <path d="M12 44H52" stroke-linecap="round" />
+                <path d="M24 19C24 15 28 13 32 13C36 13 40 15 40 19" />
+              </svg>
+            </div>
+            <h2 class="placeholder-caption-title">Visual Sajian Puding Modisco</h2>
+            <p class="placeholder-caption-desc">
+              Area placeholder untuk foto cup puding tekstur lembut dengan sajian klasik semi-modern.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3 KEUNGGULAN UTAMA ================= -->
+    <section id="keunggulan" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Mengapa Puding Modisco</span>
+          <h2 class="section-title">Keseimbangan Rasa, Tekstur &amp; Kenyamanan</h2>
+          <p class="section-desc">
+            Diformulasikan agar tetap relevan dengan selera praktis masa kini tanpa meninggalkan nilai fungsional yang mudah diterima tubuh.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon-box">01</div>
+            <h3>Tekstur Ringan (Light)</h3>
+            <p>
+              Konsistensi lembut yang lumer perlahan tanpa rasa enek atau terlalu berat di perut, cocok sebagai camilan sela aktivitas harian.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box">02</div>
+            <h3>Konsep Nutrisi Modisco</h3>
+            <p>
+              Terinspirasi dari komposisi padat gizi berbasis susu dan energi seimbang yang diolah menjadi hidangan penutup modern yang menyenangkan.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box">03</div>
+            <h3>Ramah Berbagai Usia</h3>
+            <p>
+              Mudah dikonsumsi oleh anak-anak, remaja Gen Z yang aktif, orang dewasa, hingga orang tua yang membutuhkan tekstur makanan lembut.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PILIHAN HARGA / PAKET ================= -->
+    <section id="paket" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pilihan Sajian</span>
+          <h2 class="section-title">Paket Puding Modisco</h2>
+          <p class="section-desc">
+            Pilih porsi yang sesuai untuk dinikmati sendiri saat santai atau dibagikan bersama keluarga di rumah.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Paket 1 -->
+          <div class="pricing-card">
+            <div>
+              <h3 class="package-name">Paket Personal</h3>
+              <p class="package-subtitle">Pas untuk teman belajar atau bekerja</p>
+              <div class="package-price">Rp 18.000 <span>/ 2 cup</span></div>
+              <ul class="package-list">
+                <li><span class="check-mark">✓</span> 2 Cup Puding Modisco (120 ml)</li>
+                <li><span class="check-mark">✓</span> Tekstur light siap santap</li>
+                <li><span class="check-mark">✓</span> Sendok ramah lingkungan</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary btn-block" onclick="openOrderModal('Paket Personal')">
+              Pilih Paket Personal
+            </button>
+          </div>
+
+          <!-- Paket 2 -->
+          <div class="pricing-card featured">
+            <span class="popular-pill">Paling Diminati</span>
+            <div>
+              <h3 class="package-name">Paket Harian Gen-Z</h3>
+              <p class="package-subtitle">Stok camilan ringan untuk 4 hari</p>
+              <div class="package-price">Rp 34.000 <span>/ 4 cup</span></div>
+              <ul class="package-list">
+                <li><span class="check-mark">✓</span> 4 Cup Puding Modisco (120 ml)</li>
+                <li><span class="check-mark">✓</span> Kemasan kotak rapi untuk kulkas</li>
+                <li><span class="check-mark">✓</span> Panduan penyimpanan dingin</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary btn-block" onclick="openOrderModal('Paket Harian Gen-Z')">
+              Pilih Paket Harian
+            </button>
+          </div>
+
+          <!-- Paket 3 -->
+          <div class="pricing-card">
+            <div>
+              <h3 class="package-name">Paket Keluarga</h3>
+              <p class="package-subtitle">Untuk dinikmati lintas generasi</p>
+              <div class="package-price">Rp 65.000 <span>/ 8 cup</span></div>
+              <ul class="package-list">
+                <li><span class="check-mark">✓</span> 8 Cup Puding Modisco (120 ml)</li>
+                <li><span class="check-mark">✓</span> Cocok untuk anak hingga lansia</li>
+                <li><span class="check-mark">✓</span> Kemasan boks hantaran klasik</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary btn-block" onclick="openOrderModal('Paket Keluarga')">
+              Pilih Paket Keluarga
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONI (BERLABEL CONTOH) ================= -->
+    <section id="testimoni" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Ilustrasi Ulasan</span>
+          <h2 class="section-title">Bagaimana Mereka Menikmatinya</h2>
+          <p class="section-desc">
+            Catatan: Seluruh ulasan di bawah ini merupakan teks ilustrasi berlabel <strong>Contoh</strong> untuk kebutuhan tampilan halaman.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <span class="example-disclaimer-tag">Contoh Testimoni</span>
+              <p class="testimonial-quote">
+                "Teksturnya benar-benar ringan dan tidak terlalu manis. Enak dimakan dingin setelah selesai kuliah daring."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar-placeholder">A1</div>
+              <div class="author-meta">
+                <strong>Pengguna Contoh A (Mahasiswa)</strong>
+                <span>Label Ilustrasi • Kalangan Muda</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <span class="example-disclaimer-tag">Contoh Testimoni</span>
+              <p class="testimonial-quote">
+                "Satu kemasan bisa dinikmati bareng anak dan orang tua di rumah karena teksturnya lembut dan mudah ditelan."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar-placeholder">B2</div>
+              <div class="author-meta">
+                <strong>Pengguna Contoh B (Keluarga)</strong>
+                <span>Label Ilustrasi • Lintas Usia</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <span class="example-disclaimer-tag">Contoh Testimoni</span>
+              <p class="testimonial-quote">
+                "Suka dengan konsepnya yang memadukan resep bernutrisi klasik dengan tampilan cup yang simpel dan modern."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar-placeholder">C3</div>
+              <div class="author-meta">
+                <strong>Pengguna Contoh C (Pekerja)</strong>
+                <span>Label Ilustrasi • Umum</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo">
+            <span class="brand-monogram">M</span>
+            <span class="brand-name">Puding <span>Modisco</span></span>
+          </div>
+          <p class="footer-desc">
+            Sajian puding bernutrisi dengan tekstur ringan (light) bergaya klasik semi-modern untuk menemani aktivitas berbagai kalangan usia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#keunggulan">3 Keunggulan Utama</a></li>
+            <li><a href="#paket">Pilihan Paket Harga</a></li>
+            <li><a href="#testimoni">Ulasan Contoh</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Informasi Penyajian</h4>
+          <ul class="footer-links">
+            <li>Saran Saji: Dingin lebih nikmat</li>
+            <li>Penyimpanan: Lemari pendingin</li>
+            <li>Kategori: Makanan penutup ringan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Puding Modisco. Halaman tampilan mandiri tanpa tautan eksternal.</span>
+        <span>Seluruh ulasan bertanda "Contoh" adalah konten simulasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL PEMESANAN INTERAKTIF ================= -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="serif-title">Form Pemesanan Puding</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup Modal">&times;</button>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="packageSelect" class="form-label">Pilih Paket Sajian</label>
+          <select id="packageSelect" class="form-control">
+            <option value="Paket Personal" data-price="18000">Paket Personal (2 Cup) — Rp 18.000</option>
+            <option value="Paket Harian Gen-Z" data-price="34000">Paket Harian Gen-Z (4 Cup) — Rp 34.000</option>
+            <option value="Paket Keluarga" data-price="65000">Paket Keluarga (8 Cup) — Rp 65.000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Jumlah Paket</label>
+          <div class="qty-control">
+            <button type="button" class="qty-btn" id="decreaseQty" aria-label="Kurangi Jumlah">−</button>
+            <span class="qty-display" id="qtyValue">1</span>
+            <button type="button" class="qty-btn" id="increaseQty" aria-label="Tambah Jumlah">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNote" class="form-label">Catatan Penyajian (Opsional)</label>
+          <input type="text" id="orderNote" class="form-control" placeholder="Contoh: Dikirim dalam kondisi dingin">
+        </div>
+
+        <div class="order-summary-box">
+          <span>Estimasi Total</span>
+          <span class="total-price-value" id="totalPriceDisplay">Rp 18.000</span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Konfirmasi Simulasi Pesanan</button>
+
+        <div class="simulation-feedback" id="simulationFeedback" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT INTERNAL ================= -->
+  <script>
+    (function () {
+      /* ----------------------------------------------------------------------
+         1. MODE GELAP / TERANG (DARK / LIGHT MODE)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          themeIcon.textContent = '☀';
+          themeText.textContent = 'Mode Terang';
+        } else {
+          themeIcon.textContent = '◑';
+          themeText.textContent = 'Mode Gelap';
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+
+      /* ----------------------------------------------------------------------
+         2. NAVIGASI MOBILE RESPONSIF
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const primaryNav = document.getElementById('primaryNav');
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = primaryNav.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      primaryNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          primaryNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. HITUNG MUNDUR (COUNTDOWN TIMER) REAL-TIME
+         ---------------------------------------------------------------------- */
+      // Target hitung mundur diatur 2 hari 14 jam dari saat halaman dimuat
+      const targetTimestamp = Date.now() + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000);
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function padZero(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTimestamp - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = padZero(days);
+        elHours.textContent = padZero(hours);
+        elMinutes.textContent = padZero(minutes);
+        elSeconds.textContent = padZero(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         4. MODAL PEMESANAN INTERAKTIF & KALKULASI HARGA
+         ---------------------------------------------------------------------- */
+      const orderModal = document.getElementById('orderModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const packageSelect = document.getElementById('packageSelect');
+      const decreaseQtyBtn = document.getElementById('decreaseQty');
+      const increaseQtyBtn = document.getElementById('increaseQty');
+      const qtyValueEl = document.getElementById('qtyValue');
+      const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+      const orderForm = document.getElementById('orderForm');
+      const simulationFeedback = document.getElementById('simulationFeedback');
+
+      let currentQty = 1;
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      function recalculateTotal() {
+        const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+        const unitPrice = Number(selectedOption.getAttribute('data-price')) || 0;
+        const total = unitPrice * currentQty;
+        totalPriceDisplay.textContent = formatRupiah(total);
+      }
+
+      window.openOrderModal = function (packageName) {
+        if (packageName) {
+          for (let i = 0; i < packageSelect.options.length; i++) {
+            if (packageSelect.options[i].value === packageName) {
+              packageSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        currentQty = 1;
+        qtyValueEl.textContent = String(currentQty);
+        simulationFeedback.classList.remove('show');
+        simulationFeedback.textContent = '';
+        recalculateTotal();
+        orderModal.classList.add('active');
+      };
+
+      function closeOrderModal() {
+        orderModal.classList.remove('active');
+      }
+
+      closeModalBtn.addEventListener('click', closeOrderModal);
+
+      orderModal.addEventListener('click', function (e) {
+        if (e.target === orderModal) {
+          closeOrderModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && orderModal.classList.contains('active')) {
+          closeOrderModal();
+        }
+      });
+
+      packageSelect.addEventListener('change', function () {
+        simulationFeedback.classList.remove('show');
+        recalculateTotal();
+      });
+
+      decreaseQtyBtn.addEventListener('click', function () {
+        if (currentQty > 1) {
+          currentQty--;
+          qtyValueEl.textContent = String(currentQty);
+          simulationFeedback.classList.remove('show');
+          recalculateTotal();
+        }
+      });
+
+      increaseQtyBtn.addEventListener('click', function () {
+        if (currentQty < 50) {
+          currentQty++;
+          qtyValueEl.textContent = String(currentQty);
+          simulationFeedback.classList.remove('show');
+          recalculateTotal();
+        }
+      });
+
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const selectedPkg = packageSelect.value;
+        const totalText = totalPriceDisplay.textContent;
+        const noteText = document.getElementById('orderNote').value.trim();
+
+        simulationFeedback.innerHTML =
+          '<strong>Simulasi Pesanan Tercatat:</strong> ' +
+          currentQty + 'x ' + selectedPkg + ' (' + totalText + '). ' +
+          (noteText ? 'Catatan: "' + noteText + '". ' : '') +
+          'Tidak ada data pribadi yang dikirim keluar.';
+        simulationFeedback.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
